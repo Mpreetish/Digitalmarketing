@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* Tell Tailwind v4 to use .dark class for dark: variant, not prefers-color-scheme */
+@variant dark (&:where(.dark, .dark *));
+
+/* ────────────────────────────────────────────────────────────────────
+   GLOBAL EXPLICIT BASE THEMES (CRISP LIGHT MODE DEFAULT)
+──────────────────────────────────────────────────────────────────────*/
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  transition-property: color, background-color, border-color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 350ms;
+}
+
+/* Explicit Light Mode Base */
+html:not(.dark) body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+
+html:not(.dark) {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+
+/* Explicit Dark Mode Overrides */
+html.dark body {
+  background-color: #0F172A;
+  color: #F8FAFC;
+}
+
+html.dark {
+  background-color: #0F172A;
+  color: #F8FAFC;
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   PRECISE RENDERING CLASSES (NO @APPLY REQUIRED)
+──────────────────────────────────────────────────────────────────────*/
+
+/* Nav-bar Glassmorphism Tracking */
+.nav-glass {
+  backdrop-filter: blur(16px) saturate(1.8);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  background-color: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid #E2E8F0;
+}
+
+html.dark .nav-glass {
+  background-color: rgba(15, 23, 42, 0.85);
+  border-bottom: 1px solid #334155;
+}
+
+/* Laptop Balanced Bento Grid Layout Cards */
+.bento-card {
+  border-radius: 1.5rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s, border-color 0.35s;
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+html.dark .bento-card {
+  background-color: #1E293B;
+  border: 1px solid #334155;
+  box-shadow: none;
+}
+
+html.dark .bento-card:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* Visual Micro-Gradients & Typography Hooks */
+.grad-text {
+  background-image: linear-gradient(135deg, #0EA5E9 0%, #6366F1 50%, #A855F7 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background-color: #E0F2FE;
+  color: #0369A1;
+}
+
+html.dark .section-eyebrow {
+  background-color: #0C2940;
+  color: #38BDF8;
+}
+
+/* ────────────────────────────────────────────────────────────────────
+   CUSTOM RANGE INPUT METER ELEMENT SELECTORS
+──────────────────────────────────────────────────────────────────────*/
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+  background-color: #E2E8F0;
+}
+
+html.dark input[type=range] {
+  background-color: #334155;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0EA5E9, #6366F1);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.45);
+  cursor: grab;
+  transition: transform 0.2s;
+}
+
+input[type=range]::-webkit-slider-thumb:active {
+  transform: scale(1.2);
+  cursor: grabbing;
+}
+
+/* Brand Loop Infinite Marquee Runway Rules */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom Scrollbar Elements Configuration */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 99px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background-color: #334155;
+}
