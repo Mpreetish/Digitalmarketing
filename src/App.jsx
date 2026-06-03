@@ -211,9 +211,9 @@ export default function App() {
               <h2 className="text-3xl font-black tracking-tight">Ready to Accelerate Your <span className="grad-text">Pipeline?</span></h2>
               <p className="opacity-70 text-sm leading-relaxed">Book a live architecture call now or write down your deployment constraints to access your zero-fee trial window.</p>
               <div className="space-y-3 text-sm">
-                <div className="flex items-center gap-3"><Mail className="w-4 h-4 text-sky-500" /> <span>growth@nexusflow.in</span></div>
-                <div className="flex items-center gap-3"><Phone className="w-4 h-4 text-sky-500" /> <span>+91 44 4893 9201</span></div>
-                <div className="flex items-center gap-3"><MapPin className="w-4 h-4 text-sky-500" /> <span>OMR Tech Corridor, Chennai, TN</span></div>
+                <div className="flex items-center gap-3"><Mail className="w-4 h-4 text-sky-500" /> <span>preetishsathyabama.com</span></div>
+                <div className="flex items-center gap-3"><Phone className="w-4 h-4 text-sky-500" /> <span>+91000000000</span></div>
+                <div className="flex items-center gap-3"><MapPin className="w-4 h-4 text-sky-500" /> <span>Sathyabama , Chennai, TN</span></div>
               </div>
             </div>
 
